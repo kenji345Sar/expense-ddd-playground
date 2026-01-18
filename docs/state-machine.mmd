@@ -1,0 +1,11 @@
+stateDiagram-v2
+  [*] --> Draft
+  Draft --> Submitted: submit()
+  Submitted --> Approved: approve()
+  Submitted --> Rejected: reject(reason)
+  Rejected --> Draft: revise()
+  Approved --> [*]
+
+  note right of Approved
+    Approved は編集不可
+  end note
